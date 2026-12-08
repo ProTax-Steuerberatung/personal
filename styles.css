@@ -24,6 +24,7 @@
   color-scheme:dark;}
 html,body{height:100%}
 [hidden]{display:none!important}
+html{overflow-x:clip}
 body{font-family:var(--font);background:var(--bg3);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 
 /* ---------- Kopfleiste ---------- */
@@ -43,8 +44,9 @@ body{font-family:var(--font);background:var(--bg3);color:var(--text);font-size:1
 .iconbtn svg{width:20px;height:20px}
 
 /* ---------- Grundgerüst ---------- */
-.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100% - 120px)}
-.side{background:var(--side);color:var(--side-text);border-top-right-radius:28px;padding:28px 0 20px;display:flex;flex-direction:column;gap:4px;position:sticky;top:120px;height:calc(100vh - 120px);align-self:start;overflow-y:auto}
+/* Kopfleiste und Menü links fest, nur der Inhalt in der Mitte scrollt */
+.shell{display:block;padding-left:270px;min-height:calc(100vh - 120px)}
+.side{background:var(--side);color:var(--side-text);border-top-right-radius:28px;padding:28px 0 20px;display:flex;flex-direction:column;gap:4px;position:fixed;top:calc(120px + env(safe-area-inset-top,0px));left:0;bottom:0;width:270px;z-index:20;overflow-y:auto;overscroll-behavior:contain}
 .side-logo{padding:0 22px 22px}
 .side-logo img{width:150px;max-width:100%;height:auto;display:block}
 .user{display:flex;align-items:center;gap:12px;padding:0 20px 22px}
@@ -194,7 +196,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .steps{margin:14px 0 0 20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 
 /* ---------- Anmeldung ---------- */
-body.login-mode .shell{grid-template-columns:1fr}
+body.login-mode .shell{padding-left:0}
 body.login-mode main{align-items:center;justify-content:center;padding:24px 16px 64px;min-height:calc(100vh - 140px)}
 .login{width:100%;max-width:480px;background:var(--bg);border-radius:20px;padding:40px 36px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
 .login-ico{width:72px;height:72px;border-radius:50%;background:#113331;color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
@@ -211,8 +213,8 @@ body.login-mode main{align-items:center;justify-content:center;padding:24px 16px
 @media (max-width:900px){.login{padding:30px 22px 24px}.login h1{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.t{animation:none}}
 @media (max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .side{border-radius:0;padding:10px 0;flex-direction:row;overflow-x:auto;gap:2px;position:static;height:auto}
+  .shell{padding-left:0}
+  .side{border-radius:0;padding:10px 0;flex-direction:row;overflow-x:auto;gap:2px;position:static;height:auto;width:auto}
   .user,.side-t,.side-logo,.ver{display:none}
   .ver-m{display:block}
   .nav{flex-shrink:0;margin:0 4px;padding:9px 12px;font-size:14px}
@@ -234,7 +236,7 @@ body.login-mode main{align-items:center;justify-content:center;padding:24px 16px
 @media print{
   body{background:#fff;color:#000;font-size:11px}
   .topbar,.side,.no-print,#toast,#modal,.timer{display:none!important}
-  .shell{grid-template-columns:1fr;margin-top:0}
+  .shell{padding-left:0;margin-top:0}
   main{padding:0}
   .card{border:none;border-radius:0}
   .print-only{display:block}
