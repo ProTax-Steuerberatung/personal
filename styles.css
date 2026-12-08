@@ -32,7 +32,8 @@ body{font-family:var(--font);background:var(--bg3);color:var(--text);font-size:1
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .logo{height:108px;padding:4px 0;border-radius:10px;background:#113331;display:flex;align-items:center}
 .logo img{height:100%;width:auto;display:block}
-.topbar{color:var(--page-text)}
+.topbar{color:var(--page-text);position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bg3)}
+.shell{margin-top:calc(120px + env(safe-area-inset-top,0px))}
 .topbar .btn,.topbar .iconbtn{color:var(--page-text);border-color:rgba(243,239,228,.55)}
 .topbar .btn:hover,.topbar .iconbtn:hover{background:rgba(255,255,255,.08)}
 .appname{font-size:21px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -223,6 +224,7 @@ body.login-mode main{align-items:center;justify-content:center;padding:24px 16px
   .seg{display:flex;width:100%;flex-wrap:nowrap}
   .seg label{flex:1;text-align:center;padding:9px 6px;font-size:11px;letter-spacing:.04em;line-height:1.3;display:flex;align-items:center;justify-content:center}
   .topbar{height:76px;padding-left:16px;padding-right:16px}
+  .shell{margin-top:calc(76px + env(safe-area-inset-top,0px))}
   .appname{font-size:17px}
   .logo{height:66px}
   .who .btn{display:none}
@@ -232,7 +234,7 @@ body.login-mode main{align-items:center;justify-content:center;padding:24px 16px
 @media print{
   body{background:#fff;color:#000;font-size:11px}
   .topbar,.side,.no-print,#toast,#modal,.timer{display:none!important}
-  .shell{grid-template-columns:1fr}
+  .shell{grid-template-columns:1fr;margin-top:0}
   main{padding:0}
   .card{border:none;border-radius:0}
   .print-only{display:block}
